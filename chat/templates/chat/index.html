@@ -1,0 +1,28 @@
+{% extends "chat/base.html" %}
+
+{% block title %}LLM 채팅{% endblock %}
+{% block heading %}새 대화{% endblock %}
+
+{% block content %}
+<section class="chat-panel" aria-label="LLM 채팅">
+    <div class="chat-welcome" id="chat-welcome">
+        <span class="welcome-icon">AI</span>
+        <h2>무엇을 도와드릴까요?</h2>
+        <p>아이디어 정리부터 코드 작성까지 대화를 시작해 보세요.</p>
+        <div class="suggestion-grid">
+            <button class="suggestion" type="button" data-message="프로젝트 아이디어를 정리해 주세요">프로젝트 아이디어 정리</button>
+            <button class="suggestion" type="button" data-message="Django 코드의 구조를 설명해 주세요">Django 구조 설명</button>
+            <button class="suggestion" type="button" data-message="실행 계획을 단계별로 만들어 주세요">실행 계획 만들기</button>
+        </div>
+    </div>
+
+    <div class="messages" id="messages" aria-live="polite"></div>
+
+    <form class="chat-form" id="chat-form">
+        {% csrf_token %}
+        <label class="sr-only" for="message">메시지</label>
+        <textarea id="message" name="message" rows="1" placeholder="메시지를 입력하세요" required></textarea>
+        <button class="send-button" type="submit" aria-label="전송">↑</button>
+    </form>
+</section>
+{% endblock %}

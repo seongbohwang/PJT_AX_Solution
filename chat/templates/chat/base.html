@@ -1,0 +1,65 @@
+{% load static %}
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}LLM Workspace{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'chat/css/chat.css' %}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="{% url 'chat' %}" aria-label="LLM Workspace 홈">
+            <span class="brand-mark">AI</span>
+            <span>LLM Workspace</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="주 메뉴">
+            <a class="nav-item active" href="{% url 'chat' %}">
+                <span aria-hidden="true">◆</span>
+                대화
+            </a>
+            <a class="nav-item" href="#" aria-disabled="true">
+                <span aria-hidden="true">▦</span>
+                프롬프트
+            </a>
+            <a class="nav-item" href="#" aria-disabled="true">
+                <span aria-hidden="true">◷</span>
+                기록
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="profile-button" type="button">
+                <span class="avatar">S</span>
+                <span>
+                    <strong>사용자</strong>
+                    <small>무료 플랜</small>
+                </span>
+            </button>
+        </div>
+    </aside>
+
+    <div class="workspace">
+        <header class="topbar">
+            <button class="menu-button" id="menu-button" type="button" aria-controls="sidebar" aria-expanded="false">
+                메뉴
+            </button>
+            <div>
+                <p class="eyebrow">LLM 서비스</p>
+                <h1>{% block heading %}새 대화{% endblock %}</h1>
+            </div>
+            <button class="icon-button" type="button" aria-label="새 대화">＋</button>
+        </header>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
+
+<script src="{% static 'chat/js/chat.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
