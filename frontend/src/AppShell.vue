@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { menuPages, menuSections } from './menuPages'
+import FinanceAX from './finance/FinanceAX.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -475,7 +476,14 @@ function focusChatInput() {
     </main>
 
     <main v-else class="content-page">
-      <article v-if="currentPage" class="page-content">
+      <FinanceAX
+        v-if="route.name === 'financeAX'"
+        :language="language"
+        @home="navigateHome"
+        @menu="menuOpen = true"
+        @chat="chatOpen = true; focusChatInput()"
+      />
+      <article v-else-if="currentPage" class="page-content">
         <nav class="page-breadcrumb" :aria-label="t('menuNavigation')">
           <a href="/" @click.prevent="navigateHome">{{ t('home') }}</a>
           <span aria-hidden="true">/</span>

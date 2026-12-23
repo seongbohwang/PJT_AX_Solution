@@ -5,7 +5,8 @@ from django.middleware.csrf import get_token
 from django.shortcuts import render
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_http_methods, require_POST
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
+from rest_framework.throttling import AnonRateThrottle
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework import status
@@ -40,8 +41,14 @@ def csrf(request):
     return Response({"detail": "CSRF cookie initialized"})
 
 
+class ChatThrottle(AnonRateThrottle):
+    scope = "chat"
+    rate = "30/min"
+
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([ChatThrottle])
 def chat_api(request):
     serializer = ChatRequestSerializer(data=request.data)
     if not serializer.is_valid():
