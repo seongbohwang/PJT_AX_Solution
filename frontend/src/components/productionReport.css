@@ -1,0 +1,55 @@
+.report {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  background: var(--ax-panel, white);
+  border: 1px solid var(--ax-border, #e0e7ef);
+  border-radius: 12px;
+  color: var(--ax-body, #475b73);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.report h3, .report h4, .report p { margin: 0; }
+.report h3 { color: var(--ax-text, #14243b); font-size: 18px; letter-spacing: -.03em; }
+.report h4 { color: var(--ax-text, #24364f); font-size: 13px; }
+.report header, .tools, .legend, .caption { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.report header, .caption { justify-content: space-between; }
+.report header p { margin-top: 5px; font-size: 11px; color: var(--ax-muted, #64748b); }
+.report button, .report select { font: inherit; color: inherit; }
+.report select, .action {
+  background: var(--ax-panel, white);
+  border: 1px solid var(--ax-control, #d4deea);
+  border-radius: 6px;
+  padding: 6px 8px;
+  min-height: 32px;
+}
+.report select:hover, .action:hover { border-color: #4275cc; color: var(--ax-accent, #2256a8); }
+.report :focus-visible { outline: 2px solid #4275cc; outline-offset: 1px; }
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 0;
+  padding: 14px 0;
+  background: var(--ax-inset, #f5f8fc);
+  border-radius: 8px;
+}
+.numbers div { padding: 0 14px; border-left: 1px solid var(--ax-border, #dde6f0); }
+.numbers div:first-child { border: 0; }
+.numbers strong { display: block; font-size: 19px; color: var(--ax-text, #182c46); margin-top: 4px; }
+.report .positive { color: var(--ax-good, #087762); }
+.report .negative { color: var(--ax-bad, #bf394c); }
+.legend { gap: 10px; font-size: 11px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+.report .note { color: var(--ax-muted, #586c83); font-size: 11px; line-height: 1.6; }
+@container (max-width: 520px) {
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numbers div:nth-child(odd) { border: 0; }
+  .numbers strong { font-size: 17px; }
+}
+@media (max-width: 520px) {
+  .report { padding: 14px; }
+}
