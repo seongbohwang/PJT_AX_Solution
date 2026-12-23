@@ -14,6 +14,7 @@ const photos = [
   { id: 'night-sky', width: 1920, height: 1440, ko: '밤하늘 아래에서 브이 포즈를 한 두 사람', en: 'Two people making peace signs under the night sky' },
   { id: 'photo-booth', width: 1920, height: 2560, ko: '포토 부스 거울 앞에서 함께 찍은 사진', en: 'A mirror selfie at a photo booth' },
   { id: 'photo-strip', width: 1920, height: 2560, ko: '두 사람이 함께 찍은 포토그레이 네 컷 사진', en: 'Four Photogray portraits of two people' },
+  { id: 'board-game-cafe', width: 1920, height: 1440, ko: '보드게임 카페에서 함께 보드게임을 하는 모습', en: 'Playing a board game together at a board game cafe' },
   { id: 'portrait', width: 413, height: 531, ko: '흰 배경에서 정장을 입고 찍은 증명사진', en: 'Formal portrait against a white background' },
 ]
 const { gallery, active, paused, onScroll, moveGallery, togglePlayback } = usePhotoGallery(photos.length)

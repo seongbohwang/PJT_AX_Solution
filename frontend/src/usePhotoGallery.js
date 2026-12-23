@@ -29,7 +29,7 @@ export function usePhotoGallery(count, initialIndex = () => 0) {
 
   function scheduleAdvance() {
     window.clearTimeout(advanceTimer)
-    if (!paused.value) advanceTimer = window.setTimeout(() => moveGallery(1), 4000)
+    if (!paused.value) advanceTimer = window.setTimeout(() => moveGallery(1), 3000)
   }
 
   function onScroll() {
