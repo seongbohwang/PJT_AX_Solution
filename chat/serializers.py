@@ -50,7 +50,7 @@ def _is_unsafe_prompt(value):
 
 
 class ChatRequestSerializer(serializers.Serializer):
-    message = serializers.CharField(trim_whitespace=True, allow_blank=False)
+    message = serializers.CharField(trim_whitespace=True, allow_blank=False, max_length=1000)
     language = serializers.ChoiceField(choices=("ko", "en"), required=False, default="ko")
 
 

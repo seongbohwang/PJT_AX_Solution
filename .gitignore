@@ -4,3 +4,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+venv/
+*.log
+# 금융 AX에서 받은 원자료(다시 받을 수 있음)
+finance/data/raw/

@@ -29,6 +29,10 @@ SECRET_KEY = os.environ.get(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DJANGO_DEBUG', 'true').lower() == 'true'
 
+# 배포(DEBUG 끔)할 때 개발용 비밀 키를 그대로 쓰지 못하게 한다.
+if not DEBUG and SECRET_KEY.startswith('django-insecure-'):
+    raise RuntimeError('DJANGO_SECRET_KEY를 설정하세요.')
+
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
@@ -56,6 +60,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'chat',
+    'finance',
 ]
 
 REST_FRAMEWORK = {

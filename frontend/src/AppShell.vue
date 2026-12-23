@@ -11,6 +11,7 @@ import ProductionSchedulerWorkspace from './components/ProductionSchedulerWorksp
 import SolutionMenu from './components/SolutionMenu.vue'
 import TechnologyPage from './components/TechnologyPage.vue'
 import { menuPages, menuSections } from './menuPages'
+import FinanceAX from './finance/FinanceAX.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -635,6 +636,15 @@ function onChatEnter(event) {
           </RouterLink>
         </div>
       </div>
+    </main>
+
+    <main v-else-if="route.name === 'financeAX'" class="content-page">
+      <FinanceAX
+        :language="language"
+        @home="navigateHome"
+        @menu="menuOpen = true"
+        @chat="chatOpen = true; focusChatInput()"
+      />
     </main>
 
     <main v-else-if="currentPage && currentPage.dashboard" class="production-dashboard-page">
