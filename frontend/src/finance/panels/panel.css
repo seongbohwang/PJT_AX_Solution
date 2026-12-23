@@ -1,0 +1,45 @@
+/* 금융 AX 분석 패널 공통 모양(생산 AX 패널과 같은 구성: 입력 → 판단 카드 → 그래프 → 설명) */
+.fp-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 0; }
+.fp-inputs label { display: grid; gap: 6px; color: rgba(255, 255, 255, 0.78); font-size: 12px; font-weight: 600; }
+.fp-inputs input, .fp-inputs select, .fp-select {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid #3a3f47;
+  border-radius: 8px;
+  background: #0f1114;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+.fp-select { min-height: 34px; font-size: 13px; }
+.fp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 14px 0 0; }
+.fp-cards > div { padding: 12px 14px; border: 1px solid transparent; border-radius: 10px; background: #15181c; }
+.fp-cards dt { color: rgba(255, 255, 255, 0.62); font-size: 12px; }
+.fp-cards dd { margin: 6px 0 0; color: #fff; font-size: 19px; font-weight: 750; }
+.fp-cards dd small { margin-left: 4px; color: rgba(255, 255, 255, 0.55); font-size: 11px; font-weight: 600; }
+.fp-cards .good { border-color: #1f6b45; background: #0b2418; }
+.fp-cards .good dt, .fp-cards .good dd { color: #4ade80; }
+.fp-cards .caution { border-color: #6b551f; background: #241d0b; }
+.fp-cards .caution dt, .fp-cards .caution dd { color: #fbbf24; }
+.fp-cards .alert { border-color: #6b2525; background: #240d0d; }
+.fp-cards .alert dt, .fp-cards .alert dd { color: #f87171; }
+.fp-up { color: #4ade80 !important; }
+.fp-down { color: #f87171 !important; }
+.fp-note { margin: 14px 0 0; color: rgba(255, 255, 255, 0.66); font-size: 12px; line-height: 1.7; }
+
+/* 가로 막대(생산 일정의 공정 막대와 같은 모양) */
+.fp-bars { display: grid; gap: 10px; margin: 16px 0 0; }
+.fp-bar { display: grid; grid-template-columns: 150px minmax(0, 1fr) 120px; align-items: center; gap: 12px; font-size: 12px; }
+.fp-bar > span:first-child { color: #fff; font-weight: 700; }
+.fp-bar > span:last-child { color: rgba(255, 255, 255, 0.72); text-align: right; }
+.fp-track { position: relative; height: 12px; border-radius: 6px; background: #22262c; }
+.fp-fill { position: absolute; top: 0; bottom: 0; border-radius: 6px; }
+.fp-mark { position: absolute; top: -4px; bottom: -4px; border-left: 1px dashed rgba(255, 255, 255, 0.55); }
+.fp-mark span { position: absolute; top: -16px; left: 4px; color: rgba(255, 255, 255, 0.55); font-size: 10px; white-space: nowrap; }
+.fp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 0; }
+.fp-head h5 { margin: 0; color: #fff; font-size: 14px; }
+
+@media (max-width: 600px) {
+  .fp-bar { grid-template-columns: 80px minmax(0, 1fr); }
+  .fp-bar > span:last-child { grid-column: 2; text-align: left; }
+}

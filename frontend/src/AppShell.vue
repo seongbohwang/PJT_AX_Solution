@@ -638,12 +638,12 @@ function onChatEnter(event) {
       </div>
     </main>
 
-    <main v-else-if="route.name === 'financeAX'" class="content-page">
+    <main v-else-if="route.name === 'financeAX'" class="production-page production-overview-page">
       <FinanceAX
         :language="language"
+        :solution-links="solutionLinks"
+        :menu-labels="text[language]"
         @home="navigateHome"
-        @menu="menuOpen = true"
-        @chat="chatOpen = true; focusChatInput()"
       />
     </main>
 

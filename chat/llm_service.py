@@ -174,8 +174,8 @@ def _minutes_after_midnight(value):
     return parsed.hour * 60 + parsed.minute
 
 
-def generate_consultation_answer(message: str, language: str = "ko") -> str:
-    """Keep the public consultation widget independent of Production AX credentials."""
+def gms_config():
+    """GMS settings from the server-side .env, shared by the chat widget and Finance AX."""
     settings = _server_settings(GMS_ENV_FILE, "GMS_API_KEY", "GMS_BASE_URL", "GMS_MODEL")
     api_key = settings["GMS_API_KEY"]
     if not re.fullmatch(r"[!-~]+", api_key):
@@ -190,7 +190,12 @@ def generate_consultation_answer(message: str, language: str = "ko") -> str:
             or not parsed.path.startswith("/gmsapi/") or parsed.query or parsed.fragment):
         raise LLMConfigurationError("Invalid GMS_BASE_URL.")
 
-    model = settings["GMS_MODEL"] or "gpt-4o-mini"
+    return base_url, settings["GMS_MODEL"] or "gpt-4o-mini", api_key
+
+
+def generate_consultation_answer(message: str, language: str = "ko") -> str:
+    """Keep the public consultation widget independent of Production AX credentials."""
+    config = gms_config()
     language_instruction = "Answer in English." if language == "en" else "한국어로 답변하세요."
     return _complete([
         {
@@ -206,7 +211,7 @@ def generate_consultation_answer(message: str, language: str = "ko") -> str:
             ),
         },
         {"role": "user", "content": message},
-    ], config=(base_url, model, api_key))
+    ], config=config)
 
 
 def generate_answer(message: str, language: str = "ko") -> str:

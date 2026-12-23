@@ -192,12 +192,21 @@ function panelEnabled(target) {
   return panelOverrides.value[target] ?? defaultVisible
 }
 
+// Panels render in this order; a panel the user turns on moves to the bottom.
+const panelOrder = ref(['forecast', 'schedule', 'performance', 'quality', 'inventory'])
+
+function showPanel(target) {
+  panelOverrides.value[target] = true
+  panelOrder.value = [...panelOrder.value.filter((key) => key !== target), target]
+}
+
 function togglePanel(target) {
-  panelOverrides.value[target] = !panelEnabled(target)
+  if (panelEnabled(target)) panelOverrides.value[target] = false
+  else showPanel(target)
 }
 
 async function openPanel(target) {
-  if (!panelEnabled(target)) panelOverrides.value[target] = true
+  if (!panelEnabled(target)) showPanel(target)
   await nextTick()
   const panel = document.getElementById(`ax-${target}`)
   panel?.focus({ preventScroll: true })
@@ -874,30 +883,27 @@ async function analyzeProduction() {
       </section>
     </div>
 
-    <div v-show="panelEnabled('forecast')" id="ax-forecast" tabindex="-1" class="analysis-panel">
-      <DemandForecastDashboard
-        v-if="csvAnalysis"
-        :products="csvAnalysis.forecastProducts"
-        :unavailable-reason="csvAnalysis.forecastReason"
-        :language="language"
-      />
-      <MonthlyProductForecast v-else :language="language" />
-    </div>
-
-    <div v-show="panelEnabled('schedule')" id="ax-schedule" tabindex="-1" class="analysis-panel">
-      <ProductionScheduleAnalysis :language="language" />
-    </div>
-
-    <div v-show="panelEnabled('performance')" id="ax-performance" tabindex="-1" class="analysis-panel">
-      <ProductionPerformance :language="language" />
-    </div>
-
-    <div v-show="panelEnabled('quality')" id="ax-quality" tabindex="-1" class="analysis-panel">
-      <ProductionPerformance quality :language="language" />
-    </div>
-
-    <div v-show="panelEnabled('inventory')" id="ax-inventory" tabindex="-1" class="analysis-panel">
-      <InventoryProductionAnalysis :language="language" />
+    <div
+      v-for="target in panelOrder"
+      v-show="panelEnabled(target)"
+      :id="`ax-${target}`"
+      :key="target"
+      tabindex="-1"
+      class="analysis-panel"
+    >
+      <template v-if="target === 'forecast'">
+        <DemandForecastDashboard
+          v-if="csvAnalysis"
+          :products="csvAnalysis.forecastProducts"
+          :unavailable-reason="csvAnalysis.forecastReason"
+          :language="language"
+        />
+        <MonthlyProductForecast v-else :language="language" />
+      </template>
+      <ProductionScheduleAnalysis v-else-if="target === 'schedule'" :language="language" />
+      <ProductionPerformance v-else-if="target === 'performance'" :language="language" />
+      <ProductionPerformance v-else-if="target === 'quality'" quality :language="language" />
+      <InventoryProductionAnalysis v-else :language="language" />
     </div>
 
     <section
